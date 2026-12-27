@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+# editor / tool settings
+.claude/settings.local.json
+.vscode/
+# temp files left by video exports
+*.sb-*
