@@ -34,14 +34,14 @@ const PROJECTS = [
     desc: 'Two friends and their dog on a tree-lined street, shot handheld in soft autumn light.' },
   { id: 42648, title: 'All-Hands Keynote',      client: 'Corporate client',  year: 2025, type: 'corporate', ratio: '16:9',   size: 'md',
     desc: 'Keynote coverage and short explainer segments for an internal company meeting, with captions for every clip.' },
-  { id: 48636, title: 'Year-End Gala',          client: 'Event client',      year: 2025, type: 'events',    ratio: '16:9',   size: 'lg', offset: true,
-    desc: 'Evening gala coverage edited into a two-minute recap that went out the following Monday.' },
+  { local: 'sayse-denim', hd: true, title: 'Dreams Don’t Migrate', client: 'SAYSÈ', year: 2026, type: 'lifestyle', ratio: '9:16', size: 'sm', offset: true,
+    desc: 'A denim campaign film for SAYSÈ, shot in fresh snow in the mountains, cut vertical for social.' },
   { id: 4451,  title: 'Downtown After Dark',    client: 'Lifestyle brand',   year: 2025, type: 'lifestyle', ratio: '4:5',    size: 'sm',
     desc: 'A night walk through the city for a streetwear drop, shot handheld in available light.' },
   { id: 40591, title: 'The First Look',         client: 'Private client',    year: 2025, type: 'weddings',  ratio: '4:5',    size: 'sm',
     desc: 'A bride’s first look and portraits, cut as a 60-second social teaser before the full film.' },
-  { id: 4064,  title: 'Midnight, New Year’s',   client: 'Event client',      year: 2026, type: 'events',    ratio: '4:5',    size: 'sm',
-    desc: 'Countdown and fireworks for a rooftop New Year’s party, delivered as vertical clips the same night.' },
+  { local: 'vendetta', title: 'Vendetta', client: 'Valentino Beauty partner', year: 2026, type: 'lifestyle', ratio: '9:16', size: 'sm',
+    desc: 'A vertical spot for Valentino Beauty’s Vendetta fragrance, shot around the city in an editorial street style.' },
   { local: 'still-water', title: 'Still Water', client: 'Drone film', year: 2026, type: 'cinematic', ratio: '16:9', size: 'xl',
     desc: 'A slow drone pass over a lake ringed with autumn trees.' },
   { local: 'founder-interviews', hd: true, title: 'Founder Interview', client: 'Corporate client', year: 2026, type: 'corporate', ratio: '16:9', size: 'sm', offset: true,
@@ -196,8 +196,17 @@ const hero = (() => {
 
   // counts on filters and service rows (true numbers from the list above)
   const count = t => PROJECTS.filter(p => t === 'all' || p.type === t).length;
-  $$('[data-count]').forEach(el => { el.textContent = count(el.dataset.count); });
-  $$('[data-service-count]').forEach(el => { el.textContent = count(el.dataset.serviceCount); });
+  // a type with no films yet hides its filter button and its service count
+  $$('[data-count]').forEach(el => {
+    const n = count(el.dataset.count);
+    el.textContent = n;
+    if (!n) el.closest('[data-filter]').hidden = true;
+  });
+  $$('[data-service-count]').forEach(el => {
+    const n = count(el.dataset.serviceCount);
+    el.textContent = n;
+    el.hidden = !n;
+  });
 
   // filters
   const filterBtns = $$('[data-filter]');
