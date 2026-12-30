@@ -5,7 +5,7 @@
  * Entries with only an `id` are still temporary Mixkit placeholders.
  */
 
-const BOOKING_EMAIL = 'skambou0418@gmail.com';
+const BOOKING_EMAIL = 'florensfilm@gmail.com';
 
 const mix = (id, q) => `https://assets.mixkit.co/videos/${id}/${id}-${q}.mp4`;
 const mixPoster = (id) => `https://assets.mixkit.co/videos/${id}/${id}-thumb-720-0.jpg`;
